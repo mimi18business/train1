@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="برنامج خبير التسويق الإلكتروني من أكاديمية دنيا: 5 محاضرات تطبيقية أونلاين، ومعها دورة مسجلة من أول يوم. للي تحب تتعلم الخدمة أونلاين وللي تحب تسوّق لمشروعها. مع ورشة أسرار المبيعات المسجلة هدية مجانية.">
+<title>برنامج خبير التسويق الإلكتروني | أكاديمية دنيا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#FBF5F8;--surface:#fff;--soft:#F4E4EC;--fg:#2A1030;--muted:#6F5470;--plum:#704070;--plum-d:#4A2349;--gold:#D9B46A;--gold-d:#B98F3F;--line:#EBD3DF;
+--display:'El Messiri','Tajawal',serif;--body:'Tajawal','Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B0A1F;--surface:#2A1230;--soft:#3A1A42;--fg:#FBEAF3;--muted:#CDB0CB;--line:#4D2756;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B0A1F;--surface:#2A1230;--soft:#3A1A42;--fg:#FBEAF3;--muted:#CDB0CB;--line:#4D2756;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.8;direction:rtl;padding:0 0 90px;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,4.5vw,40px)}p{margin:0}
+.hero{background:radial-gradient(circle at 80% 10%,#8A5588 0,#4A2349 55%,#2A1030 100%);color:#fff;padding:0 0 64px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.top img{height:54px;background:#fff;border-radius:12px;padding:4px 8px}
+.tag{font-weight:700;font-size:14px;background:var(--gold);color:var(--plum-d);padding:6px 16px;border-radius:99px}
+.hero h1{font-size:clamp(34px,7vw,62px);margin-top:34px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{font-size:clamp(18px,2.6vw,23px);color:#EBD6EA;margin-top:16px;max-width:620px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.meta span{border:1.5px solid rgba(217,180,106,.7);color:#F4DDA0;padding:6px 16px;border-radius:99px;font-weight:700;font-size:15px}
+.btn{display:inline-block;background:linear-gradient(#F4DDA0,var(--gold));color:var(--plum-d);font-weight:800;font-size:19px;padding:14px 34px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body);margin-top:30px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.btn:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:64px 0 0}
+.lead{color:var(--muted);margin-top:10px;max-width:640px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:22px 24px}
+.card b{display:block;font-family:var(--display);font-size:22px;color:var(--plum);margin-bottom:4px}
+.dark{background:var(--plum-d);color:#fff;border-color:var(--plum-d)}.dark b{color:var(--gold)}
+.notfinal{margin-top:20px;background:var(--soft);border-radius:22px;padding:20px 24px;font-weight:700;font-size:19px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.opt{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:right;font-family:var(--body);font-size:17px;font-weight:700;color:var(--fg);cursor:pointer;line-height:1.6;min-height:84px}
+.opt[aria-pressed="true"]{border-color:var(--gold-d);background:var(--soft)}
+#res{margin-top:16px;background:var(--plum);color:#fff;border-radius:20px;padding:20px 24px;display:none;font-weight:500}
+#res b{color:var(--gold);font-size:20px;display:block;margin-bottom:4px}
+.learn{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+.learn div{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;font-weight:700}
+.learn i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--plum);color:var(--gold);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--display)}
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.gift .card{border-color:var(--gold)}
+.follow{background:linear-gradient(135deg,#4A2349,#704070);color:#fff;border-radius:28px;padding:34px 30px;margin-top:26px}
+.follow h2{color:var(--gold)}.follow p{color:#F0DDEE;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.steps div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;font-weight:700}
+.coach{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;margin-top:26px}
+.coach img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:26px;border:4px solid var(--gold)}
+.form{background:var(--surface);border:2px solid var(--gold);border-radius:28px;padding:28px;margin-top:26px;max-width:560px}
+.form label{display:block;font-weight:700;margin:12px 0 4px}
+.form input{width:100%;font:inherit;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+.form .btn{width:100%;margin-top:20px}
+#msg{margin-top:12px;font-weight:700}
+.hp{position:absolute;right:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;padding:0;border:0}.form{position:relative}
+footer{margin-top:56px;color:var(--muted);font-size:14px;text-align:center}
+.sticky{position:fixed;bottom:12px;left:16px;right:16px;display:none;z-index:9}
+.sticky a{display:block;text-align:center;background:linear-gradient(#F4DDA0,var(--gold));color:var(--plum-d);font-weight:800;padding:14px;border-radius:99px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.vids figure{margin:0;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.vids figcaption{padding:12px 16px;font-weight:700}
+.course{margin-top:22px}.course video{width:100%;max-width:420px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;border:3px solid var(--gold);background:#000;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chips span{background:var(--plum);color:#fff;padding:6px 18px;border-radius:99px;font-weight:700;font-size:15px}
+.opts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(max-width:900px){.four{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.four,.vids,.two,.gift,.learn,.steps,.coach{grid-template-columns:1fr}.coach img{max-width:240px}.sticky{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.labvid{margin:20px auto 6px;max-width:300px;text-align:center}.labvid video{width:100%;aspect-ratio:9/16;border-radius:22px;border:3px solid var(--gold);background:#000;display:block}.labvid p{font-size:14px;margin-top:8px;opacity:.9}
+.sched{display:grid;gap:12px;margin-top:26px}
+.sched .row{display:grid;grid-template-columns:54px 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:16px 20px}
+.sched .no{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--plum-d);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:20px}
+.sched .tt{font-weight:800;font-size:18px;line-height:1.6}.sched .tt small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.sched .dt{font-weight:800;color:var(--plum);white-space:nowrap;text-align:left}.sched .dt small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.who2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.badge{display:inline-block;background:var(--gold);color:var(--plum-d);font-weight:800;font-size:14px;padding:4px 14px;border-radius:99px;margin-bottom:10px}
+.free{border:2px solid var(--gold);background:linear-gradient(135deg,var(--surface),var(--soft));border-radius:26px;padding:26px 28px;margin-top:26px}
+.free h3{font-size:26px;color:var(--plum)}.free p{margin-top:8px}
+.free ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.free li{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:700}
+.honest{margin-top:18px;background:var(--soft);border-radius:18px;padding:14px 20px;font-weight:700}
+@media(max-width:720px){.who2{grid-template-columns:1fr}.sched .row{grid-template-columns:46px 1fr}.sched .dt{grid-column:1/-1;text-align:right}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .sched .dt,:root:not([data-theme="light"]) .free h3,:root:not([data-theme="light"]) .card b{color:var(--gold)}:root:not([data-theme="light"]) .card.dark b{color:var(--gold)}:root:not([data-theme="light"]) .sched .dt small{color:var(--muted)}}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+ <div class="top"><img src="logo.png" alt="أكاديمية دنيا"><span class="tag">برنامج أونلاين</span></div>
+ <h1>برنامج خبير<br><em>التسويق الإلكتروني</em></h1>
+ <p class="sub">سواء حبيتي تتعلمي تخدمي أونلاين، ولا حبيتي تسوّقي لمشروعك، هذا البرنامج لك. محاضرات تطبيقية، ومتابعة معاك، وورشة أسرار المبيعات المسجلة هدية مجانية، مع ملف تسيير أي مشروع مجانًا وأدوات العمل أونلاين مسجلة.</p>
+ <div class="meta"><span>5 محاضرات تطبيقية</span><span>دورة مسجلة من أول يوم</span><span>أونلاين</span></div>
+ <a class="btn" href="#reg">سجلي مكانك</a>
+</div></header>
+<main class="wrap">
+<section><h2>البرنامج للفئتين</h2><p class="lead">ماشي لازم تكوني خبيرة قبل ما تبدأي. اختاري الجملة اللي تشبهك:</p>
+ <div class="who2">
+  <div class="card"><span class="badge">الفئة الأولى</span><b>تحبي تتعلمي تخدمي أونلاين</b>تتعلمي أساسيات التسويق الإلكتروني والبيع أونلاين، تسيير الصفحات وتأكيد الطلبيات، والتسويق بالعمولة وبيع الخدمات، وتبني مهارة تقدري تخدمي بيها وتعرضيها على غيرك.</div>
+  <div class="card dark"><span class="badge">الفئة الثانية</span><b>تحبي تسوّقي لمشروعك</b>عندك مشروع أو فكرة؟ تتعلمي كيفاش تبني استراتيجية، تصنعي المحتوى، وتسيّري صفحتك وطلبياتك بنفسك.</div>
+ </div>
+ <p class="honest">النتيجة تتعلق بمجهودك وتطبيقك. نحن نعطيوك الطريقة والمتابعة.</p>
+</section>
+
+<section><h2>جدول المحاضرات</h2><p class="lead">5 محاضرات تطبيقية أونلاين، في مواعيدها المبرمجة مع كل دفعة. الدورة المسجلة تتفتحلك من أول يوم تتبعيها في وقتك، ومن بعد تحضري المحاضرات المباشرة، والمواعيد توصلك على واتساب.</p>
+ <div class="sched">
+  <div class="row"><div class="no">1</div><div class="tt">بناء الاستراتيجية التسويقية وخطة العمل</div><div class="dt">المحاضرة الأولى<small>أونلاين</small></div></div>
+  <div class="row"><div class="no">2</div><div class="tt">صناعة المحتوى الجاذب والاحترافي</div><div class="dt">المحاضرة الثانية<small>أونلاين</small></div></div>
+  <div class="row"><div class="no">3</div><div class="tt">إدارة الصفحات واحتراف النشر والتفاعل</div><div class="dt">المحاضرة الثالثة<small>أونلاين</small></div></div>
+  <div class="row"><div class="no">4</div><div class="tt">تأكيد الطلبيات واحتراف خدمة العملاء</div><div class="dt">المحاضرة الرابعة<small>أونلاين</small></div></div>
+  <div class="row"><div class="no">5</div><div class="tt">أسرار المبيعات وفنون الإقناع: تحليل النتائج وتحويل المتابعين إلى زبائن<small>محاضرة مباشرة</small></div><div class="dt">المحاضرة الخامسة<small>أونلاين</small></div></div>
+ </div>
+</section>
+
+<section><h2>اسمعي من الكوتش دنيا</h2><p class="lead">ثلاث فيديوهات قصيرة تجاوبك على أسئلة كل وحدة حائرة.</p>
+ <div class="vids">
+  <figure><video controls preload="none" playsinline poster="s1.jpg"><source src="s1.mp4" type="video/mp4"></video><figcaption>سرّ الشخص الناجح</figcaption></figure>
+  <figure><video controls preload="none" playsinline poster="s2.jpg"><source src="s2.mp4" type="video/mp4"></video><figcaption>مترددة باش تطلقي مشروع؟</figcaption></figure>
+  <figure><video controls preload="none" playsinline poster="s3.jpg"><source src="s3.mp4" type="video/mp4"></video><figcaption>هل أحتاج رأس مال لأخدم أونلاين؟</figcaption></figure>
+ </div>
+</section>
+
+<section><div class="free"><span class="badge">هدية مجانية مع التسجيل</span>
+ <h3>ورشة أسرار المبيعات المسجلة</h3>
+ <p>كل مسجلة في البرنامج تاخذ ورشة أسرار المبيعات المسجلة مجانًا، تشوفيها في أي وقت وتكمّلي بيها المحاضرات.</p>
+ <ul>
+  <li>ورشة أسرار المبيعات المسجلة: مهارة العمل أونلاين، التسويق والبيع، وسيكولوجية الجماهير</li>
+  <li>ورشة مسجلة حول أدوات الذكاء الاصطناعي: فيها أسرار المونتاج وبناء المحتوى، وفهم آلية تسيير أدوات الذكاء الاصطناعي</li>
+  <li>ملف تسيير أي مشروع، مجانًا</li>
+ </ul></div>
+</section>
+
+<section><div class="follow">
+ <h2>المتابعة معاك</h2>
+ <p>بعد كل محاضرة، موقع متابعة خاص باش تطبقي واش تعلمتي.</p>
+ <div class="steps" style="grid-template-columns:repeat(2,1fr)"><div>1 · تتعلمي في المحاضرات</div><div>2 · تطبقي مع متابعة فريق الأكاديمية، يحفزك ويرافقك في المتابعة</div></div>
+ <p style="margin-top:16px">وفي النهاية، النتائج تعتمد على مجهودك وتطبيقك.</p>
+</div></section>
+
+<section><h2>الكوتش دنيا</h2>
+ <div class="coach"><img src="coach.jpg" alt="الكوتش دنيا" loading="lazy" width="260" height="325">
+ <div><div class="chips"><span>لايف كوتش</span><span>الوعي وإدارة الأعمال</span><span>أول أكاديمية للنساء فقط في الجزائر</span></div>
+ <p>أرافقكِ في رحلتك نحو الوعي الذاتي والتشافي والتحرر الداخلي، لتستعيدي توازنك وتفهمي ذاتك وتبني حياة منسجمة وواضحة، فالوعي هو البوصلة الحقيقية لحياة ومشاريع ناجحة ومستقرة.</p>
+ <p>على مدار سنوات من العمل طوّرتُ منهجاً يجمع بين العلم والخبرة والتجربة، ويصل المعرفة بالتطبيق العملي عبر تفاعل عميق وممارسة واعية، في مساحة آمنة تحتضن المرأة في نموّها الشخصي والمهني.</p></div></div>
+</section>
+
+<section id="reg"><h2>سجلي مكانك في البرنامج</h2><p class="lead">نتواصلوا معاك بعد التسجيل ونبعثولك التفاصيل. ميزة أكاديمية دنيا: الدفع عند الاستلام.</p>
+ <form class="form" id="f" novalidate>
+  <label for="n">الاسم الكامل</label><input id="n" autocomplete="name" required>
+  <label for="p">رقم الهاتف / واتساب</label><input id="p" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05 XX XX XX XX" required>
+  <label for="e">البريد الإلكتروني</label><input id="e" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com" required>
+  <label for="w">الولاية</label><input id="w" autocomplete="address-level1" required>
+  <label for="a">العنوان</label><input id="a" autocomplete="street-address" required>
+  <input class="hp" id="site" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit" id="go">سجلي الآن في البرنامج</button>
+  <p id="msg" role="status" aria-live="polite"></p>
+ </form>
+ <p class="lead" style="margin-top:14px">للاستفسار: <a href="tel:0793163561" dir="ltr" style="color:var(--plum);font-weight:800">0793163561</a></p>
+</section>
+<footer>أكاديمية دنيا للتدريب · الشراقة، الجزائر</footer>
+</main>
+<div class="sticky"><a href="#reg">سجلي مكانك</a></div>
+<script>
+const ENDPOINT="https://n8n.dounia1acdemy.com/webhook/workshop-signup";
+document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,m=document.getElementById('msg'),g=document.getElementById('go');
+ const n=f.n.value.trim(),p=f.p.value.trim(),em=f.e.value.trim(),w=f.w.value.trim(),ad=f.a.value.trim();
+ if(n.length<2){m.textContent='يرجى كتابة الاسم الكامل.';return}
+ if(!/^[+0-9\s().-]{8,25}$/.test(p)){m.textContent='يرجى كتابة رقم هاتف صحيح.';return}
+ if(!/^\S+@\S+\.\S+$/.test(em)){m.textContent='يرجى كتابة بريد إلكتروني صحيح.';return}
+ if(w.length<2){m.textContent='يرجى كتابة الولاية.';return}
+ if(ad.length<5){m.textContent='يرجى كتابة العنوان كاملاً.';return}
+ g.disabled=true;m.textContent='جاري التسجيل...';
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:p,email:em,wilaya:w,address:ad,website:f.site.value,offer:'برنامج خبير التسويق الإلكتروني'})});
+  if(!r.ok)throw 0;m.textContent='تم تسجيلك. نتواصلوا معاك قريباً.';f.reset()}catch(e){m.textContent='صار خطأ. جربي مرة ثانية أو اتصلي على 0793163561.';g.disabled=false}});
+</script>
+</body></html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية دنيا 3D</title>
+<meta name="claude:search" content="معاينة موقع قصصي ثلاثي الأبعاد لأكاديمية تدريب نسائية. صور حقيقية للمدربة في إطارات مستطيلة تدور، وعقل امرأة ينتقل من الحزن إلى التوازن، ولكل برنامج رمز ثلاثي الأبعاد يتحول أثناء التمرير: زهرة ذابلة تتفتح، قلب يلتئم، سلة مبيعات تمتلئ، شجرة مال تكبر. فيه مرشدة محادثة توجه الزائرة للبرنامج المناسب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FDF4D7;--ink:#1e1418;--soft:#4f4045;--muted:#7a6a6f;--rose:#9370DA;--blush:#f6e3c6;--red:#E32B46;--gold:#c99545;--card:#fff;--line:#ecd9df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+h1,h2{line-height:1.15;margin:0 0 .45em;font-weight:900}
+h1{font-size:clamp(34px,5.2vw,56px)}
+h2{font-size:clamp(28px,3.8vw,46px)}
+p{margin:0 0 .8em;color:var(--soft)}
+.k{color:var(--red);font-weight:800;font-size:15px;margin-bottom:.5em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(214,40,57,.25)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.2em}
+nav{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:16px;padding:12px 5vw;background:rgba(253,244,215,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav b{font-size:18px}nav b span{color:var(--red)}
+nav .links{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
+nav .links a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:10px}
+nav .links a:hover{background:var(--blush)}
+#hero{min-height:92vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:3vw;padding:4vh 5vw;max-width:1340px;margin:0 auto}
+.ringwrap{height:min(78vh,640px);perspective:1500px;display:flex;align-items:center;justify-content:center;position:relative}
+.ring{position:relative;width:230px;height:290px;transform-style:preserve-3d;animation:spin 34s linear infinite}
+.ring figure{position:absolute;inset:0;margin:0;border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px rgba(60,20,35,.25);backface-visibility:hidden}
+.ring img{width:100%;height:100%;object-fit:cover;display:block}
+.ring figcaption{position:absolute;bottom:0;inset-inline:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(30,10,18,.75));color:#fff;font-weight:800;font-size:14px;text-align:center}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+.ringwrap:hover .ring{animation-play-state:paused}
+.floor{position:absolute;bottom:4%;width:70%;height:40px;border-radius:50%;background:radial-gradient(rgba(214,40,57,.18),transparent 70%)}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--soft);margin-bottom:14px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ch{height:240vh;position:relative;background:var(--fb,transparent)}
+.ch[style] .txt{background:var(--cb);color:var(--ci);border-color:transparent}
+.ch[style] .txt h2{color:var(--ci)}
+.ch[style] .txt p,.ch[style] .turn b{color:var(--ci)}
+.ch[style] .txt p{opacity:.88}
+.ch[style] .k{color:var(--kk)}
+.ch[style] .btn{background:var(--ac);color:var(--ai);box-shadow:none}
+.ch[style] .btn.ghost{background:transparent;color:var(--ci);border:1px solid color-mix(in srgb,var(--ci) 30%,transparent)}
+.ch[style] .ba div{border-color:transparent}
+.ch[style] .ba .b4{background:color-mix(in srgb,var(--ci) 9%,transparent)}
+.ch[style] .ba .b4 b{color:var(--ci);opacity:.7}
+.ch[style] .ba .af{background:color-mix(in srgb,var(--ac) 22%,transparent)}
+.ch[style] .ba .af b{color:var(--kk)}
+.ch[style] .facts span{background:transparent;color:var(--ci);border-color:color-mix(in srgb,var(--ci) 25%,transparent)}
+.ch[style] .meter u i{background:var(--ac)}
+.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:center;padding:70px 5vw 30px;max-width:1340px;margin:0 auto}
+.txt{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,40px);box-shadow:0 20px 50px rgba(80,30,45,.08)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:1em 0}
+.ba div{border-radius:18px;padding:14px 16px;border:1px solid var(--line);transition:.4s}
+.ba b{display:block;font-size:14px;margin-bottom:3px}
+.ba p{margin:0;font-size:15px;line-height:1.65}
+.ba .b4{background:#eef0f4}.ba .b4 b{color:#5b6475}
+.ba .af{background:var(--blush)}.ba .af b{color:var(--red)}
+.ch.after .ba .b4{opacity:.45}.ch:not(.after) .ba .af{opacity:.45}
+.turn{font-size:15px}
+.turn b{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0 0}
+.facts span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink)}
+.vis{position:relative;height:min(78vh,700px);display:flex;align-items:center;justify-content:center;perspective:1200px}
+.photo{width:min(78%,440px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:7px solid #fff;box-shadow:0 30px 60px rgba(60,20,35,.22);transform:rotateY(var(--ry,8deg));transition:transform .2s;position:relative;margin-inline-end:8%}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(var(--sat,1))}
+.obj{position:absolute;left:0;bottom:2%;width:56%;height:62%}
+.meter{position:absolute;top:2%;left:2%;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--soft);z-index:5}
+.meter u{display:block;width:90px;height:6px;border-radius:9px;background:#eadde1;text-decoration:none;overflow:hidden}
+.meter u i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,#8a93a6,var(--red))}
+.sym{position:absolute;bottom:0;left:2%;font-size:13px;color:var(--muted);background:rgba(255,255,255,.85);border-radius:10px;padding:4px 10px;z-index:5;max-width:60%}
+#mind .obj{width:100%;height:100%;left:0;bottom:0}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.words span{border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px;transition:.4s}
+.sad span{background:#e3e7ee;color:#56607a}.hap span{background:var(--blush);color:var(--red)}
+#mind:not(.after) .hap{opacity:.35}#mind.after .sad{opacity:.35}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:1em}
+.stories a{display:block;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px}
+.stories a small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+#about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:4vw;align-items:center;padding:12vh 5vw;max-width:1240px;margin:0 auto}
+#about img{width:100%;border-radius:28px;border:7px solid #fff;box-shadow:0 30px 60px rgba(60,20,35,.2);display:block;aspect-ratio:4/5;object-fit:cover}
+.off{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--ci,var(--red));text-decoration:underline;text-underline-offset:4px}
+#official{background:var(--red);color:#fff;text-align:center;padding:12vh 5vw}
+#official>div{max-width:760px;margin:0 auto}
+#official .k{color:#FDF4D7}#official p{color:#fff;opacity:.9}
+#official .btn{background:#FDF4D7;color:var(--ink);box-shadow:none}#official .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+footer{background:var(--ink);color:#e9d8de;padding:40px 5vw 120px;font-size:15px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
+footer a{color:#f6c1cf}
+.note{font-size:13px;color:#b9a1a9}
+#chatBtn{position:fixed;bottom:18px;left:18px;z-index:20}
+#chat{position:fixed;bottom:84px;left:18px;z-index:21;width:min(380px,calc(100vw - 36px));height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(60,20,35,.28)}
+#chat.open{display:flex}
+#chat header{padding:12px 14px;background:var(--blush);display:flex;align-items:center;gap:10px}
+#chat header img{width:44px;height:52px;object-fit:cover;object-position:50% 20%;border-radius:12px;border:2px solid #fff}
+#chat header b{display:block;font-size:15px}#chat header small{color:var(--soft);font-size:13px}
+#chat header button{margin-inline-start:auto;background:none;border:0;color:var(--ink);font-size:24px;width:44px;height:44px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fffafb}
+.m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.65;white-space:pre-line}
+.m.bot{background:#f3e8ec;align-self:flex-start;border-start-start-radius:4px}
+.m.me{background:var(--red);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.m.rec{background:#fff;border:2px solid var(--rose)}
+.m.rec a{color:var(--red);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#fff;border:1px solid var(--rose);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:40px;text-align:start}
+.chip:hover{background:var(--blush)}
+#chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#chat input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:#fff}
+#chat form .btn{min-height:44px;padding:8px 16px;box-shadow:none}
+@media(max-width:860px){
+ #hero{grid-template-columns:minmax(0,1fr);padding-top:2vh}
+ .ringwrap{height:52vh;order:-1}.ring{width:150px;height:190px}
+ .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:46vh auto;gap:10px;padding:62px 14px 12px;align-items:start}
+ .vis{height:46vh;order:-1}
+ .photo{width:auto;height:92%;margin-inline-end:0;margin-inline-start:30%}
+ .obj{width:62%;height:70%}
+ .txt{padding:16px 18px;border-radius:20px}
+ .txt h2{font-size:24px}.txt p{font-size:15px}
+ .ba{grid-template-columns:minmax(0,1fr);gap:6px;margin:.6em 0}
+ .ba div{padding:8px 12px}
+ .turn,.facts,.txt .row{display:none}
+ .ch.after .txt .row{display:flex}
+ .ch.after .turn{display:block}
+ .ch.after .ba .b4{display:none}
+ #mind .words{display:none}
+ #about{grid-template-columns:minmax(0,1fr)}
+ nav .links{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring{animation:none}}
+</style>
+</head>
+<body>
+<nav><b>أكاديمية <span>دنيا</span></b><div class="links" id="navLinks"></div><a class="btn" href="https://www.douniaacademy.dz/" style="min-height:40px;padding:6px 16px;box-shadow:none">الموقع الرسمي</a><button class="btn ghost" type="button" data-openchat style="min-height:40px;padding:6px 16px">المرشدة</button></nav>
+
+<section id="hero">
+ <div>
+  <div class="badge"><i></i>أول أكاديمية للنساء فقط في الجزائر · أونلاين</div>
+  <h1>كل امرأة تستحق أن تعرف نفسها، وتعيش متوازنة وسعيدة</h1>
+  <p>أنا الكوتش دنيا، لايف كوتش متخصصة في الوعي وإدارة الأعمال. مرّري للأسفل وتابعي قصة امرأة تبدأ متعبة وتائهة، ثم تجد نفسها خطوة بخطوة، في سبع قصص لسبع برامج.</p>
+  <div class="row"><a class="btn" href="#mind">ابدئي القصة</a><button class="btn ghost" type="button" data-openchat>أي برنامج يناسبني؟</button><a class="btn ghost" href="https://www.douniaacademy.dz/">زيارة الموقع الرسمي</a></div>
+ </div>
+ <div class="ringwrap"><div class="ring" id="ring"></div><div class="floor"></div></div>
+</section>
+
+<section class="ch" id="mind" data-k="mind">
+ <div class="stick">
+  <div class="txt">
+   <div class="k">بداية القصة</div>
+   <h2 id="mindT">داخل عقلها... ضجيج لا يهدأ</h2>
+   <p id="mindP">تستيقظ متعبة قبل أن يبدأ يومها. تبتسم للجميع وتؤجّل نفسها دائماً. ضاعت بين أدوار كثيرة، ولا تعرف من أين تبدأ.</p>
+   <div class="words sad"><span>تعب</span><span>ضغط</span><span>حزن</span><span>ضياع</span></div>
+   <div class="words hap"><span>فهم</span><span>توازن</span><span>ثقة</span><span>سعادة</span></div>
+   <div class="stories" id="storyLinks"></div>
+  </div>
+  <div class="vis"><div class="meter"><span>قبل</span><u><i></i></u><span>بعد</span></div><div class="obj" data-o="mind"></div><div class="sym">مرّري للأسفل: المرأة داخل عقلها تنهض</div></div>
+ </div>
+</section>
+
+<div id="chapters"></div>
+
+<section id="about">
+ <img src="p-about.jpg" alt="الكوتش دنيا واقفة في مكتب الأكاديمية" loading="lazy">
+ <div>
+  <div class="k">من ترافقك في الرحلة</div>
+  <h2>الكوتش دنيا</h2>
+  <p>لايف كوتش متخصصة في الوعي وإدارة الأعمال، وخبيرة تسويق وأنظمة بيع أوتوماتيكية. 11 سنة من الخبرة في الجزائر والإمارات.</p>
+  <p>أرافق المرأة في رحلتها نحو الوعي الذاتي والتوازن، بمنهج يجمع العلم والتجربة والتطبيق العملي، في مساحة آمنة للنساء فقط. كل البرامج أونلاين، وتصل إليها المرأة من أي مكان في العالم.</p>
+  <div class="row"><button class="btn" type="button" data-openchat>احكي لي وضعك، وأدلّك على برنامجك</button></div>
+ </div>
+</section>
+<section id="official"><div><div class="k">أكاديمية دنيا للتدريب</div><h2>كل البرامج، وكل ما يخص الأكاديمية، في مكان واحد</h2><p>في الموقع الرسمي تجدين البرامج والخدمات ونظام الأرباح وكل جديد الأكاديمية.</p><div class="row" style="justify-content:center"><a class="btn" href="https://www.douniaacademy.dz/">زيارة الموقع الرسمي</a><button class="btn ghost" type="button" data-openchat>اسألي المرشدة</button></div></div></section>
+<footer>
+ <b style="color:#fff">أكاديمية دنيا للتدريب</b> · <a href="https://www.douniaacademy.dz/">douniaacademy.dz</a>
+ <div class="links" id="footLinks"></div>
+ <p class="note">نسخة معاينة منفصلة عن الموقع الرسمي douniaacademy.dz.</p>
+</footer>
+
+<button class="btn" id="chatBtn" type="button" data-openchat>اسألي المرشدة</button>
+<div id="chat" role="dialog" aria-label="مرشدة أكاديمية دنيا">
+ <header><img src="p-tarbiya.jpg" alt=""><div><b>مرشدة أكاديمية دنيا</b><small>تساعدك تختاري البرنامج المناسب</small></div><button type="button" id="chatX" aria-label="إغلاق">×</button></header>
+ <div id="log" aria-live="polite"></div>
+ <form id="chatF"><input id="chatIn" autocomplete="off" placeholder="احكي لي واش يثقل عليك..." aria-label="سؤالك"><button class="btn" type="submit">إرسال</button></form>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const P=[
+ {id:'tajalli',c:['#F3E4C6','#FFFBF2','#4a3424','#a8794a','#ffffff','#9a6a3c'],name:'باقة التجلي',url:'https://magic.dounia1acdemy.com',short:'تستعيد نفسها',
+  title:'زهرة ذبلت من كثرة ما تحمّلت',
+  before:'فقدت ثقتها بنفسها، متعبة، تشعر أنها تعرّضت للخيانة، وتثقلها مشاكل مادية وأسرية في نفس الوقت.',
+  turn:'11 محاضرة على تقبّل الذات وقوة التجاوز والوعي بأفكارها، ومرافقة لمدة 6 أشهر حتى لا تكون وحدها في التطبيق.',
+  after:'المشاكل لا تختفي بعصا سحرية، لكنها تقف أمامها بطريقة أخرى: تعرف ما تريد، تضع حدودها، وتزهر من جديد.',
+  facts:['11 محاضرة','مرافقة 6 أشهر','أونلاين'],sym:'الزهرة الذابلة تنهض وتتفتح كلما تقدمت الرحلة'},
+ {id:'shakhsiyat',c:['#9370DA','#FDF4D7','#24163f','#E32B46','#ffffff','#6a3fc0'],name:'تحليل شيفرة الشخصيات',url:'https://personality.dounia1acdemy.com',short:'الذكاء العاطفي والأنوثة',
+  title:'قلبها متعب لأنها لا تفهم نفسها',
+  before:'تتأثر بسرعة وتنفعل ثم تندم، تقارن نفسها بغيرها، وتشعر أن أنوثتها ضاعت بين الواجبات.',
+  turn:'تكتشف شيفرة شخصيتها: كيف تشعر وتفكر وتقرر، وتتعلم أن تفهم مشاعرها وتديرها بدل أن تديرها هي.',
+  after:'ذكاء عاطفي أهدأ، وأنوثة واثقة، واختيارات تشبه طبيعتها في العمل والعلاقات.',
+  facts:['تحليل لشخصيتك','دورة مسجلة','6 محاضرات مباشرة','متابعة'],sym:'القلب المتشقق يلتئم، والمشاعر تتوازن من حوله'},
+ {id:'yusr',c:['#F7C6D9','#FFF0F6','#4a1430','#E8457F','#ffffff','#B8326E'],name:'مسار اليسر',url:'https://peace.dounia1acdemy.com',short:'علاقة صحية وواعية',
+  title:'تعيد نفس القصة في كل علاقة',
+  before:'تقبل بالقليل خوفاً من الوحدة، يصعب عليها قول «لا»، وتنتهي علاقاتها بنفس الطريقة.',
+  turn:'3 محاضرات: حب الذات والاستحقاق، القيم والمعايير والأنوثة، واختيار شريك واعٍ، ثم 10 أيام متابعة شخصية.',
+  after:'تعرف ما تقبله وما لا تقبله، وتدخل علاقتها من مكان الوعي بدل الخوف.',
+  facts:['3 محاضرات','10 أيام متابعة','أونلاين'],sym:'خاتمان متباعدان يلتقيان في علاقة متوازنة'},
+ {id:'tarbiya',c:['#FFE1CF','#ffffff','#233b3a','#2A9D8F','#ffffff','#e0643c'],name:'التربية الواعية',url:'https://kids.dounia1acdemy.com',short:'بيت أهدأ',
+  title:'تصرخ ثم تندم، والبيت مطفأ',
+  before:'نفس المواقف تتكرر كل يوم، تردّ على أولادها كما كان يُردّ عليها في صغرها، وابنها يبتعد عنها.',
+  turn:'تبدأ بنفسها: تنظيف الطفل الداخلي، ثم برمجة جديدة للتربية، ثم أدوات لتعديل السلوك، مع متابعة وتطبيقات ودورة مسجلة.',
+  after:'تفهم ردودها قبل أن تحاسب أولادها، فيضيء البيت ويقترب منها أولادها.',
+  facts:['3 محاضرات','متابعة وتطبيقات','دورة مسجلة'],sym:'البيت يضيء، والطفل يعود إلى أمه'},
+ {id:'coaching',c:['#B9E5EB','#FFF3C4','#3C211C','#3C211C','#FDD340','#3C211C'],name:'الكوتشينغ وصناعة المحتوى',url:'https://content.dounia1acdemy.com',short:'تدرّب وتقدّم',
+  title:'عندها خبرة، والقاعة فارغة',
+  before:'تخاف من الكاميرا، تنسخ محتوى غيرها، ولا تعرف كيف تحوّل ما تعرفه إلى تدريب يفيد غيرها.',
+  turn:'6 محاضرات: أسرار الإلقاء، صناعة المحتوى للمدربين، أدوات التسويق الاحترافي، وبناء صورتها كمدربة، مع تطبيق ومتابعة.',
+  after:'تقف وتدرّب بصوتها هي، بمحتوى يشبهها، والقاعة تمتلئ بمن يحتاج خبرتها.',
+  facts:['6 محاضرات','تطبيق ومتابعة','أونلاين'],sym:'المنصة تضيء، والمقاعد الفارغة تمتلئ'},
+ {id:'expert',c:['#E7EBED','#17191F','#E7EBED','#244AF8','#ffffff','#8ea3ff'],name:'خبير التسويق الإلكتروني',url:'https://sales.dounia1acdemy.com',short:'مبيعات أونلاين',
+  title:'متجر بلا طلبيات، وعمل بلا خطة',
+  before:'عندها فكرة أو منتج، تنشر ولا أحد يتفاعل، والطلبيات لا تتأكد، ولا تعرف من أين تبدأ.',
+  turn:'5 محاضرات تطبيقية: أساسيات البيع أونلاين، تسيير الصفحة، تأكيد الطلبيات، بيع الخدمات، والتسويق بالعمولة، مع متابعة.',
+  after:'تفهم كيف يشتغل البيع أونلاين وتطبقه على مشروعها: طلبيات تتأكد، وأرقام تتحسن خطوة بخطوة.',
+  facts:['5 محاضرات تطبيقية','متابعة بعد كل محاضرة','أونلاين'],sym:'متجرها الإلكتروني يشتغل: الطلبيات تتأكد، وتطلع سلم التخطيط درجة بدرجة'},
+ {id:'mal',c:['#5a1628','#FAF4EA','#2a0a12','#D9B062','#2a0a12','#8c2a3f'],name:'شيفرة المال',url:'https://money.dounia1acdemy.com',short:'تفكر كمستثمرة',
+  title:'دخل جيد، لكنه لا يكبر',
+  before:'المال يدخل ويخرج دون خطة، وتتردد أمام فرص الاستثمار لأنها لا تعرف كيف تقيّم المخاطر.',
+  turn:'تقييم لوعيها المالي، جلسة فردية 60 دقيقة، 4 محاضرات عن عقلية المستثمر وتنويع الدخل وإدارة المخاطر، ومتابعة كل أسبوع.',
+  after:'تخطط لمالها، تقيّم المخاطر قبل أن تقرر، وتبني علاقات في مستوى طموحها. البرنامج لصاحبات المشاريع والدخل.',
+  facts:['تقييم مالي','جلسة فردية','4 محاضرات','متابعة أسبوعية'],sym:'لوحة بياناتها المالية: الادخار والاستثمار ومصادر الدخل تكبر، والمخاطر تتوازن'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('chapters').innerHTML=P.map((p,i)=>`
+<section class="ch" id="${p.id}" data-k="${p.id}" style="--fb:${p.c[0]};--cb:${p.c[1]};--ci:${p.c[2]};--ac:${p.c[3]};--ai:${p.c[4]};--kk:${p.c[5]}">
+ <div class="stick">
+  <div class="txt">
+   <div class="k">قصة ${i+1} من 7 · ${esc(p.name)}</div>
+   <h2>${esc(p.title)}</h2>
+   <div class="ba"><div class="b4"><b>قبل</b><p>${esc(p.before)}</p></div><div class="af"><b>بعد</b><p>${esc(p.after)}</p></div></div>
+   <p class="turn"><b>ماذا حدث بينهما؟</b> ${esc(p.turn)}</p>
+   <div class="facts">${p.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+   <div class="row"><a class="btn" href="${p.url}">تفاصيل ${esc(p.name)}</a><button class="btn ghost" type="button" data-openchat>هل يناسبني؟</button></div><a class="off" href="https://www.douniaacademy.dz/">زيارة الموقع الرسمي لأكاديمية دنيا ←</a>
+  </div>
+  <div class="vis"><div class="meter"><span>قبل</span><u><i></i></u><span>بعد</span></div>
+   <div class="photo"><img src="p-${p.id}.jpg" alt="الكوتش دنيا" loading="lazy"></div>
+   <div class="obj" data-o="${p.id}"></div><div class="sym">${esc(p.sym)}</div></div>
+ </div>
+</section>`).join('');
+document.getElementById('storyLinks').innerHTML=P.map(p=>`<a href="#${p.id}">${esc(p.name)}<small>${esc(p.short)}</small></a>`).join('');
+document.getElementById('footLinks').innerHTML=P.map(p=>`<a href="${p.url}">${esc(p.name)}</a>`).join('');
+document.getElementById('navLinks').innerHTML=P.map(p=>`<a href="#${p.id}">${esc(p.name)}</a>`).join('');
+const ringP=[['tajalli','باقة التجلي'],['shakhsiyat','شيفرة الشخصيات'],['yusr','مسار اليسر'],['tarbiya','التربية الواعية'],['coaching','الكوتشينغ'],['expert','خبير التسويق'],['mal','شيفرة المال'],['hero3','الكوتش دنيا']];
+const ring=document.getElementById('ring');
+function buildRing(){const n=ringP.length,w=ring.offsetWidth,r=Math.round(w/2/Math.tan(Math.PI/n))+30;
+ ring.innerHTML=ringP.map(([f,c],i)=>`<figure style="transform:rotateY(${i*360/n}deg) translateZ(${r}px)"><img src="p-${f}.jpg" alt="الكوتش دنيا"><figcaption>${esc(c)}</figcaption></figure>`).join('')}
+buildRing();addEventListener('resize',buildRing);
+
+const chs=[...document.querySelectorAll('.ch')];
+const prog={};
+const mind=document.getElementById('mind');
+const MT=['داخل عقلها... ضجيج لا يهدأ','ثم بدأت تفهم نفسها'];
+const MP=['تستيقظ متعبة قبل أن يبدأ يومها. تبتسم للجميع وتؤجّل نفسها دائماً. ضاعت بين أدوار كثيرة، ولا تعرف من أين تبدأ.','العالم من حولها لم يتغير فجأة. الذي تغيّر أنها فهمت ما يحدث داخلها: شخصيتها، مشاعرها، جروحها، واحتياجها الحقيقي. ومن هنا بدأ التوازن. لكل امرأة قصتها، اختاري القصة التي تشبهك:'];
+function onScroll(){
+ for(const c of chs){const r=c.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));prog[c.dataset.k]=p;
+  c.classList.toggle('after',p>.55);c.style.setProperty('--p',(p*100).toFixed(1)+'%');
+  const ph=c.querySelector('.photo');if(ph){ph.style.setProperty('--ry',(10-p*20).toFixed(1)+'deg');ph.style.setProperty('--sat',(.8+p*.2).toFixed(2))}}
+ const m=prog.mind||0,a=m>.55?1:0;
+ mind.style.background=`color-mix(in srgb, #dfe3ea ${Math.round((1-Math.min(1,m*1.4))*100)}%, #FDF4D7)`;
+ document.getElementById('mindT').textContent=MT[a];document.getElementById('mindP').textContent=MP[a];
+ document.getElementById('storyLinks').style.display=a?'grid':'none';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=document.getElementById('gl');
+let ok=!!window.THREE;try{ok=ok&&!!document.createElement('canvas').getContext('webgl')}catch(e){ok=false}
+if(ok)init();
+function init(){
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.setClearColor(0,0);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,10);
+scene.add(new THREE.HemisphereLight(0xffffff,0xf3d2dc,.85));
+const d1=new THREE.DirectionalLight(0xfff1e6,1.05);d1.position.set(3,5,6);scene.add(d1);
+const d2=new THREE.DirectionalLight(0xc9d6ff,.45);d2.position.set(-4,2,-3);scene.add(d2);
+let VH=1;function resize(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();VH=2*10*Math.tan(17.5*Math.PI/180)}resize();addEventListener('resize',resize);
+const C=c=>new THREE.Color(c);
+const std=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.38,metalness:.05,clearcoat:.6,clearcoatRoughness:.3},o));
+const gold=()=>std(0xe0b45a,{metalness:.9,roughness:.25,clearcoat:1});
+const mix=(m,a,b,k)=>m.color.copy(C(a)).lerp(C(b),k);
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const L=(a,b,k)=>a+(b-a)*k;
+function ext(shape,depth,mat,bevel=.04){const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:4,curveSegments:24});g.center();return new THREE.Mesh(g,mat)}
+function circ(r){const s=new THREE.Shape();s.absarc(0,0,r,0,Math.PI*2);return s}
+function heartShape(k){const s=new THREE.Shape();s.moveTo(0,-.3*k);s.bezierCurveTo(-.1*k,-.2*k,-.35*k,-.05*k,-.35*k,.12*k);s.bezierCurveTo(-.35*k,.3*k,-.15*k,.34*k,0,.2*k);s.bezierCurveTo(.15*k,.34*k,.35*k,.3*k,.35*k,.12*k);s.bezierCurveTo(.35*k,-.05*k,.1*k,-.2*k,0,-.3*k);return s}
+function sparkles(n,r,col){const pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*6.28,b=Math.random()*3.14,rr=r*(.6+Math.random()*.4);pos.set([Math.cos(a)*Math.sin(b)*rr,Math.cos(b)*rr,Math.sin(a)*Math.sin(b)*rr*.5],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));return new THREE.Points(g,new THREE.PointsMaterial({color:col,size:.07,transparent:true,opacity:0,depthWrite:false}))}
+function woman(col){
+ const g=new THREE.Group(),m=std(col);
+ const head=ext(circ(.2),.18,m);head.position.y=.92;
+ const dress=new THREE.Shape();dress.moveTo(-.2,.72);dress.quadraticCurveTo(0,.8,.2,.72);dress.lineTo(.42,-.75);dress.quadraticCurveTo(0,-.82,-.42,-.75);dress.closePath();
+ const body=ext(dress,.18,m);g.add(head,body);
+ const armG=sx=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.055,.05,.6,10),m);const pv=new THREE.Group();pv.position.set(sx*.17,.62,0);a.position.y=-.3;pv.add(a);g.add(pv);return pv};
+ g.userData={m,la:armG(-1),ra:armG(1),head};return g;
+}
+function sitting(col){
+ const m=std(col);const g=new THREE.Group();
+ const s=new THREE.Shape();s.moveTo(-.5,-.62);s.bezierCurveTo(-.62,-.1,-.5,.3,-.15,.36);s.lineTo(.1,.3);s.bezierCurveTo(.3,.22,.42,.12,.5,.02);s.lineTo(.48,-.62);s.closePath();
+ const body=ext(s,.3,m);const head=ext(circ(.22),.28,m);head.position.set(.12,.52,0);
+ g.add(body,head);g.userData={m};return g;
+}
+const cloudG=(col,list)=>{const c=new THREE.Group();const cm=std(col);list.forEach(([x,y,r])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),cm);s.position.set(x,y,0);c.add(s)});return c};
+const O={};
+O.mind=(()=>{const g=new THREE.Group();
+ const pts=[[-.3,-1.7],[-.4,-1],[-.95,-.55],[-1.15,.2],[-.95,.95],[-.35,1.35],[.35,1.35],[.85,.95],[1,.45],[1.25,.05],[1.02,-.12],[1.1,-.32],[1,-.45],[1.05,-.6],[.85,-.8],[.45,-.9],[.4,-1.7]].map(a=>new THREE.Vector3(a[0],a[1],0));
+ const curve=new THREE.CatmullRomCurve3(pts,false,'catmullrom',.4);
+ const tubeM=std(0x8b93a8);const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,160,.045,10,false),tubeM);
+ const glass=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(curve.getPoints(80).map(v=>new THREE.Vector2(v.x,v.y)))),new THREE.MeshBasicMaterial({color:0xdfe5ee,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false}));glass.position.z=-.3;
+ const sad=sitting(0x6f7891);sad.position.set(-.05,-.15,0);
+ const cloud=cloudG(0x7d859a,[[-.3,0,.22],[0,.1,.28],[.3,0,.22],[.12,-.08,.2],[-.15,-.08,.2]]);cloud.position.set(.05,.85,.1);
+ const rain=new THREE.Group();for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.16,6),new THREE.MeshBasicMaterial({color:0x7d8aa6}));d.position.set(-.45+Math.random()*.9,-.6+Math.random()*1.4,.1);rain.add(d)}
+ const hap=woman(0xe5708f);hap.position.y=-.2;
+ const sun=new THREE.Group();const sunM=std(0xf2b84b,{emissive:0xf2b84b,emissiveIntensity:.35});sun.add(new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),sunM));for(let i=0;i<10;i++){const r=new THREE.Mesh(new THREE.ConeGeometry(.04,.18,8),sunM);const a=i/10*6.283;r.position.set(Math.cos(a)*.33,Math.sin(a)*.33,0);r.rotation.z=a-Math.PI/2;sun.add(r)}sun.position.set(.55,.95,.1);
+ const sp=sparkles(60,1.1,0xe5708f);
+ g.add(glass,tube,sad,cloud,rain,hap,sun,sp);
+ return {g,up(p,t){const h=ss(.35,.7,p);
+  mix(tubeM,0x8b93a8,0xd62839,h);tubeM.emissive.set(0xd62839).multiplyScalar(h*.25);
+  glass.material.color.set(0xdfe5ee).lerp(C(0xffe6ee),h);
+  sad.scale.setScalar(L(.9,.001,ss(.35,.55,p)));sad.rotation.z=Math.sin(t*.8)*.03;
+  cloud.scale.setScalar(L(1,.001,ss(.3,.55,p)));
+  rain.visible=p<.45;rain.children.forEach(d=>{d.position.y-=reduce?0:.012;if(d.position.y<-.7)d.position.y=.75});
+  hap.scale.setScalar(L(.001,.82,ss(.5,.8,p)));
+  hap.userData.la.rotation.z=L(0,-2.4,ss(.6,.9,p));hap.userData.ra.rotation.z=L(0,2.4,ss(.6,.9,p));
+  hap.position.y=-.2+Math.sin(t*2)*.03*h;
+  sun.scale.setScalar(L(.001,1,ss(.55,.85,p)));sun.rotation.z=t*.3;
+  sp.material.opacity=h*.9;sp.rotation.y=t*.15;g.rotation.y=Math.sin(t*.4)*.25;
+ }}})();
+O.tajalli=(()=>{const g=new THREE.Group();
+ const pot=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.42,0],[.5,.55],[.55,.6],[0,.6]].map(a=>new THREE.Vector2(a[0],a[1])),40),std(0xf3e3d3));pot.position.y=-1.5;g.add(pot);
+ const stemM=std(0x8b7d5a);const joints=[];let parent=new THREE.Group();parent.position.y=-.92;g.add(parent);
+ for(let i=0;i<6;i++){const seg=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.3,10),stemM);seg.position.y=.15;parent.add(seg);const j=new THREE.Group();j.position.y=.3;parent.add(j);joints.push(j);parent=j}
+ const leafM=std(0x8b7d5a);const leaves=[1,-1].map((s,k)=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.3,20,12),leafM);l.scale.set(.35,.12,1);const pv=new THREE.Group();pv.rotation.y=s*1.2;l.position.z=.28;pv.add(l);joints[k+1].add(pv);return pv});
+ const head=new THREE.Group();joints[5].add(head);
+ const petM=std(0x9c8670),petM2=std(0xa89080);const pets=[];
+ for(let L2=0;L2<2;L2++)for(let k=0;k<7;k++){const pt=new THREE.Mesh(new THREE.SphereGeometry(.5,24,14),L2?petM2:petM);pt.scale.set(.32,.08,.62);pt.position.z=.3;const pv=new THREE.Group();pv.rotation.y=k/7*6.283+L2*.45;const tilt=new THREE.Group();tilt.add(pt);pv.add(tilt);head.add(pv);pets.push({tilt,inner:L2})}
+ const core=new THREE.Mesh(new THREE.SphereGeometry(.17,20,14),std(0xb39a5a));core.position.y=.05;head.add(core);
+ const fallen=new THREE.Mesh(new THREE.SphereGeometry(.5,20,12),petM);fallen.scale.set(.3,.06,.55);fallen.position.set(.55,-.88,.2);fallen.rotation.y=.6;g.add(fallen);
+ const sp=sparkles(70,1.4,0xE7B45A);sp.position.y=.4;g.add(sp);
+ return {g,up(p,t){const k=ss(.15,.85,p);
+  joints.forEach((j,i)=>{j.rotation.z=L(-.32,0,k)*(i>1?1:.4)+Math.sin(t*1.2+i)*.015});
+  mix(stemM,0x8b7d5a,0x3f9a5a,k);mix(leafM,0x8b7d5a,0x4fb26a,k);
+  leaves.forEach(l=>l.children[0].rotation.x=L(.9,-.1,k));
+  pets.forEach(({tilt,inner})=>{tilt.rotation.x=L(inner?-1.35:-1.1,inner?-.55:.05,k)});
+  mix(petM,0x9c8670,0xf0c69a,k);mix(petM2,0xa89080,0xfff0d9,k);mix(core.material,0xb39a5a,0xf5c04e,k);
+  head.rotation.x=L(.5,0,k);fallen.scale.setScalar(L(1,.001,ss(.2,.5,p)));
+  sp.material.opacity=ss(.6,.95,p);sp.rotation.y=t*.2;g.rotation.y=Math.sin(t*.5)*.35;
+ }}})();
+O.shakhsiyat=(()=>{const g=new THREE.Group();
+ const hm=std(0x9aa0ad,{clearcoat:1});
+ const half=side=>{const s=new THREE.Shape();if(side<0){s.moveTo(0,-.9);s.bezierCurveTo(-.2,-.65,-1,-.2,-1,.3);s.bezierCurveTo(-1,.75,-.6,.95,-.32,.95);s.bezierCurveTo(-.12,.95,0,.8,0,.65);s.lineTo(.08,.35);s.lineTo(-.06,.05);s.lineTo(.07,-.3);s.lineTo(0,-.9)}else{s.moveTo(0,-.9);s.lineTo(.07,-.3);s.lineTo(-.06,.05);s.lineTo(.08,.35);s.lineTo(0,.65);s.bezierCurveTo(0,.8,.12,.95,.32,.95);s.bezierCurveTo(.6,.95,1,.75,1,.3);s.bezierCurveTo(1,-.2,.2,-.65,0,-.9)}
+  const gg=new THREE.ExtrudeGeometry(s,{depth:.35,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:5,curveSegments:24});gg.translate(0,0,-.175);return new THREE.Mesh(gg,hm)};
+ const hl=half(-1),hr=half(1);const heart=new THREE.Group();heart.add(hl,hr);g.add(heart);
+ const cols=[0xd62839,0xf2b84b,0x6fa8ff,0x59c3a8,0xc58bff];const orbs=cols.map(c=>{const o=new THREE.Mesh(new THREE.IcosahedronGeometry(.16,1),std(c,{clearcoat:1}));g.add(o);return o});
+ const crown=new THREE.Group();const cm=gold();for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.ConeGeometry(.07,.24,8),cm);s.position.set((i-2)*.16,i%2?.05:.12,0);crown.add(s)}const band=new THREE.Mesh(new THREE.TorusGeometry(.38,.035,8,40,Math.PI),cm);band.rotation.z=Math.PI;band.position.y=-.02;crown.add(band);crown.position.set(0,1.25,0);g.add(crown);
+ const sp=sparkles(60,1.5,0xf28fb0);g.add(sp);
+ return {g,up(p,t){const k=ss(.2,.75,p);
+  hl.position.set(L(-.22,0,k),L(-.08,0,k),0);hr.position.set(L(.22,0,k),L(.05,0,k),0);hl.rotation.z=L(.18,0,k);hr.rotation.z=L(-.12,0,k);
+  mix(hm,0x9aa0ad,0xE32B46,k);hm.emissive.set(0xE32B46).multiplyScalar(k*.15);
+  const beat=1+(k>.9&&!reduce?Math.pow(Math.max(0,Math.sin(t*5)),8)*.08:0);heart.scale.setScalar(beat);heart.rotation.y=Math.sin(t*.6)*.35;
+  orbs.forEach((o,i)=>{const a=i/cols.length*6.283+t*.5*k;const ch=1-k;o.position.set(Math.cos(a)*1.45+Math.sin(t*3+i*2)*.5*ch,Math.sin(a)*.45+Math.cos(t*2.6+i)*.5*ch,Math.sin(a)*.5);o.scale.setScalar(L(.7,1,k))});
+  crown.scale.setScalar(L(.001,1,ss(.65,.9,p)));crown.rotation.y=t*.5;
+  sp.material.opacity=ss(.6,.95,p);sp.rotation.y=-t*.15;
+ }}})();
+O.yusr=(()=>{const g=new THREE.Group();const m1=gold(),m2=std(0xe6e6ea,{metalness:.9,roughness:.2,clearcoat:1});
+ const a=new THREE.Mesh(new THREE.TorusGeometry(.62,.11,24,80),m1),b=new THREE.Mesh(new THREE.TorusGeometry(.62,.11,24,80),m2);
+ const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),std(0xffd1dc,{clearcoat:1,roughness:.05}));gem.position.y=.75;b.add(gem);
+ g.add(a,b);
+ const heart=ext(heartShape(1),.12,std(0xe8507a,{emissive:0xe8507a,emissiveIntensity:.2}));heart.position.y=1.35;g.add(heart);
+ const sp=sparkles(50,1.4,0xf2c46b);g.add(sp);
+ return {g,up(p,t){const k=ss(.15,.75,p);
+  a.position.set(L(-1.1,-.33,k),L(-.3,0,k),0);b.position.set(L(1.1,.33,k),L(.25,0,k),0);
+  a.rotation.set(L(.9,0,k),L(.4,0,k),0);b.rotation.set(L(-.6,0,k),L(-.2,Math.PI/2,k),0);
+  mix(m1,0x9a968e,0xe0b45a,k);mix(m2,0x8f939b,0xf0f0f4,k);
+  heart.scale.setScalar(L(.001,1,ss(.7,.9,p)));heart.rotation.y=t;
+  g.rotation.y=Math.sin(t*.5)*.4;sp.material.opacity=ss(.6,.95,p);
+ }}})();
+O.tarbiya=(()=>{const g=new THREE.Group();
+ const wallM=std(0x9ea3ad),roofM=std(0x6e7380);
+ const walls=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.05,1.1),wallM);walls.position.set(0,-.25,-.4);
+ const roofS=new THREE.Shape();roofS.moveTo(-.95,0);roofS.lineTo(0,.7);roofS.lineTo(.95,0);roofS.closePath();
+ const roof=new THREE.Mesh(new THREE.ExtrudeGeometry(roofS,{depth:1.25,bevelEnabled:false}),roofM);roof.position.set(0,.27,-1.02);
+ const winM=new THREE.MeshStandardMaterial({color:0x3a3f4c,emissive:0xffc76b,emissiveIntensity:0});
+ const win1=new THREE.Mesh(new THREE.PlaneGeometry(.34,.34),winM);win1.position.set(-.38,-.12,.16);const win2=win1.clone();win2.position.x=.38;
+ const door=new THREE.Mesh(new THREE.PlaneGeometry(.28,.5),std(0x7a5a48));door.position.set(0,-.53,.161);
+ g.add(walls,roof,win1,win2,door);
+ const mom=woman(0x8a90a0);mom.scale.setScalar(.55);mom.position.set(-.45,-.85,.75);
+ const kid=woman(0x8a90a0);kid.scale.setScalar(.33);kid.position.set(.9,-1.02,.75);
+ g.add(mom,kid);
+ const cloud=cloudG(0x7d859a,[[-.25,0,.2],[0,.08,.25],[.25,0,.2]]);cloud.position.set(.5,1.25,0);g.add(cloud);
+ const heart=ext(heartShape(1),.1,std(0xe8507a,{emissive:0xe8507a,emissiveIntensity:.3}));heart.position.set(-.1,.05,.9);g.add(heart);
+ const sp=sparkles(40,1.5,0xffc76b);g.add(sp);
+ return {g,up(p,t){const k=ss(.2,.8,p);
+  winM.emissiveIntensity=k*1.1;winM.color.set(0x3a3f4c).lerp(C(0xffe2a8),k);
+  mix(wallM,0x9ea3ad,0xfff3ea,k);mix(roofM,0x6e7380,0xF4845F,k);
+  mix(mom.userData.m,0x8a90a0,0x2A9D8F,k);mix(kid.userData.m,0x8a90a0,0xf2b84b,k);
+  kid.position.x=L(.9,-.05,k);kid.rotation.y=L(Math.PI*.9,0,k);mom.userData.ra.rotation.z=L(0,.7,k);
+  cloud.scale.setScalar(L(1,.001,ss(.3,.6,p)));cloud.position.x=.5+Math.sin(t)*.05;
+  heart.scale.setScalar(L(.001,1,ss(.7,.9,p)));heart.position.y=.05+Math.sin(t*2)*.05;
+  sp.material.opacity=ss(.65,.95,p);g.rotation.y=Math.sin(t*.4)*.35-.15;
+ }}})();
+O.coaching=(()=>{const g=new THREE.Group();
+ const stage=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.35,.16,48),std(0xd9c7c2));stage.position.set(0,-.25,-.5);
+ const board=new THREE.Mesh(new THREE.BoxGeometry(1.4,.85,.05),std(0xffffff));board.position.set(0,.55,-1.1);
+ const bars=[];for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.18,1,.03),std(0xFDD340));b.position.set(-.45+i*.3,.2,-1.06);bars.push(b);g.add(b)}
+ const mic=new THREE.Group();const mh=new THREE.Mesh(new THREE.SphereGeometry(.09,18,12),std(0xc0c0c8,{metalness:.8}));mh.position.y=.55;const ms=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.7,8),std(0x2b2b33));ms.position.y=.2;mic.add(mh,ms);mic.position.set(.35,-.17,-.4);
+ const coach=woman(0x6a3f2f);coach.position.set(-.15,.25,-.45);
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(1,2.6,40,1,true),new THREE.MeshBasicMaterial({color:0xfff2d2,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));cone.position.set(-.1,1.2,-.45);
+ g.add(stage,board,mic,coach,cone);
+ const seats=[];const seatCols=[0xe5708f,0xf2b84b,0x6fa8ff,0x59c3a8,0xc58bff,0xef8a6b];
+ for(let r=0;r<2;r++)for(let i=0;i<6;i++){const s=new THREE.Group();const m=std(0xc9c3c6);const body=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,.28,14),m);const hd=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),m);hd.position.y=.22;s.add(body,hd);s.position.set(-1.15+i*.46+(r?.23:0),-.75-r*.2,.55+r*.45);s.userData={m,c:seatCols[(i+r*2)%6],o:(r*6+i)/12};g.add(s);seats.push(s)}
+ return {g,up(p,t){const k=ss(.15,.85,p);
+  bars.forEach((b,i)=>{const h=L(.12,.2+i*.17,k);b.scale.y=h;b.position.y=-.15+h/2});
+  coach.scale.setScalar(L(.001,.5,ss(.1,.35,p)));coach.userData.ra.rotation.z=L(0,1.5,k)+Math.sin(t*2)*.1*k;
+  cone.material.opacity=k*.22;
+  seats.forEach(s=>{const v=ss(s.userData.o*.7+.15,s.userData.o*.7+.3,p);s.userData.m.color.set(0xc9c3c6).lerp(C(s.userData.c),v);s.scale.setScalar(L(.65,1,v))});
+  g.rotation.y=Math.sin(t*.4)*.3;
+ }}})();
+// canvas texture helper
+function cvTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;const re=(...a)=>{x.clearRect(0,0,w,h);x.save();draw(x,w,h,...a);x.restore();t.needsUpdate=true};re();return {t,re}}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+const FONT='Vazirmatn, Tahoma, sans-serif';
+const redraws=[];
+// ===== expert: online store + planning stairs =====
+O.expert=(()=>{const g=new THREE.Group();
+ const ordersStep=[0,1,3,6,12,18,27];let shown=-1;
+ const scr=cvTex(1024,640,(x,w,h,k=0)=>{
+  x.fillStyle='#ffffff';x.fillRect(0,0,w,h);
+  x.fillStyle='#17191F';x.fillRect(0,0,w,84);
+  x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';x.font='800 40px '+FONT;x.fillText('متجري الإلكتروني',w-34,56);
+  // cart badge
+  x.fillStyle='#fff';rr(x,30,20,120,46,23);x.fill();x.fillStyle='#244AF8';x.font='800 30px '+FONT;x.textAlign='center';x.font='800 24px '+FONT;x.fillText('طلبات: '+ordersStep[k],90,51);
+  // products
+  const cols=['#f7dfe6','#e6f1ff','#e5f6ef','#fff1d6','#f0e6ff','#ffe3dc'];
+  for(let i=0;i<6;i++){const cx=w-34-(i%3+1)*300+20,cy=110+Math.floor(i/3)*245;
+   x.fillStyle='#fbf4f1';rr(x,cx,cy,270,220,18);x.fill();x.fillStyle=cols[i];rr(x,cx+16,cy+14,238,120,12);x.fill();
+   x.fillStyle='#2b1820';x.font='700 26px '+FONT;x.textAlign='right';x.fillText('منتج '+(i+1),cx+250,cy+170);
+   x.fillStyle=k>=2?'#244AF8':'#c9c3c6';rr(x,cx+16,cy+150,104,40,20);x.fill();x.fillStyle='#fff';x.font='700 22px '+FONT;x.textAlign='center';x.fillText(k>=2?'اطلبي':'—',cx+68,cy+178)}
+ });
+ const laptop=new THREE.Group();
+ const base=new THREE.Mesh(new THREE.BoxGeometry(2,.07,1.3),std(0xd9d9de,{metalness:.7,roughness:.3}));
+ const lid=new THREE.Group();lid.position.set(0,.035,-.63);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(2,1.28,.05),std(0xcfd0d6,{metalness:.7,roughness:.3}));back.position.y=.64;
+ const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.86,1.16),new THREE.MeshBasicMaterial({map:scr.t,toneMapped:false}));screen.position.set(0,.64,.03);
+ lid.add(back,screen);laptop.add(base,lid);laptop.position.set(.45,-.95,.1);laptop.rotation.y=-.25;laptop.scale.setScalar(.95);g.add(laptop);
+ // order notifications
+ const notes=[];const nt=['طلبية جديدة · مؤكدة','طلبية جديدة · في التوصيل','تم التسليم · عميلة راضية'];
+ nt.forEach((s,i)=>{const c=cvTex(512,120,x=>{x.fillStyle='#ffffff';rr(x,4,4,504,112,26);x.fill();x.strokeStyle='#ecd9df';x.lineWidth=4;x.stroke();x.fillStyle='#59c3a8';x.beginPath();x.arc(66,60,30,0,7);x.fill();x.fillStyle='#fff';x.font='800 34px '+FONT;x.textAlign='center';x.fillText('✓',66,72);x.direction='rtl';x.textAlign='right';x.fillStyle='#2b1820';x.font='700 32px '+FONT;x.fillText(s,480,72)});redraws.push(()=>c.re());
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1.25,.3),new THREE.MeshBasicMaterial({map:c.t,transparent:true,toneMapped:false}));m.userData={o:i/3,y:.95-i*.36};g.add(m);notes.push(m)});
+ // planning staircase
+ const labels=['الخطة','المحتوى','الصفحة','الطلبيات','المبيعات'];const steps=[];const stair=new THREE.Group();
+ labels.forEach((l,i)=>{const s=new THREE.Group();const m=std(0xc9c3c6);const box=new THREE.Mesh(new THREE.BoxGeometry(.42,.22+i*.22,.42),m);box.position.y=(.22+i*.22)/2;
+  const c=cvTex(256,96,x=>{x.fillStyle='#fff';rr(x,0,0,256,96,20);x.fill();x.fillStyle='#2b1820';x.font='800 40px '+FONT;x.textAlign='center';x.direction='rtl';x.fillText(l,128,62)});redraws.push(()=>c.re());
+  const tag=new THREE.Mesh(new THREE.PlaneGeometry(.4,.15),new THREE.MeshBasicMaterial({map:c.t,transparent:true,toneMapped:false}));tag.position.set(0,.22+i*.22+.14,.05);
+  s.add(box,tag);s.position.set(-1.55+i*.42,-1.5,.5-i*.1);s.userData={m,o:i/5,top:-1.5+.22+i*.22};stair.add(s);steps.push(s)});
+ g.add(stair);
+ const climber=woman(0x17191F);climber.scale.setScalar(.22);g.add(climber);
+ const flag=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.45,8),std(0x2b2b33));pole.position.y=.22;const fl=new THREE.Mesh(new THREE.PlaneGeometry(.22,.14),new THREE.MeshStandardMaterial({color:0xd62839,side:THREE.DoubleSide}));fl.position.set(.11,.38,0);flag.add(pole,fl);flag.position.set(steps[4].position.x+.12,steps[4].userData.top,steps[4].position.z);g.add(flag);
+ return {g,redraw(){scr.re(Math.max(0,shown))},up(p,t){const k=ss(.1,.85,p);
+  const si=Math.min(6,Math.floor(ss(.15,.85,p)*6.99));if(si!==shown){shown=si;scr.re(si)}
+  lid.rotation.x=L(.9,-.12,ss(0,.3,p));
+  notes.forEach(n=>{const v=ss(.35+n.userData.o*.4,.48+n.userData.o*.4,p);n.position.set(1.15,n.userData.y+(1-v)*.3,.55);n.material.opacity=v;n.visible=v>.02;n.scale.setScalar(L(.8,1,v))});
+  steps.forEach(s=>{const v=ss(s.userData.o*.75+.05,s.userData.o*.75+.2,p);s.userData.m.color.set(0xc9c3c6).lerp(C(0x9fb2ff),v);if(v>.9)s.userData.m.color.set(0x244AF8)});
+  const pos=Math.min(4,ss(.1,.9,p)*4.0);const i0=Math.floor(pos),f=pos-i0,i1=Math.min(4,i0+1);
+  const a=steps[i0],b=steps[i1];climber.position.set(L(a.position.x,b.position.x,f),L(a.userData.top,b.userData.top,f)+.22+Math.sin(f*Math.PI)*.12,L(a.position.z,b.position.z,f)+.05);
+  flag.scale.setScalar(L(.001,1,ss(.8,.95,p)));fl.rotation.y=Math.sin(t*3)*.3;
+  g.rotation.y=Math.sin(t*.35)*.18;
+ }}})();
+// ===== mal: financial dashboard & data =====
+O.mal=(()=>{const g=new THREE.Group();let shown=-1;
+ const dash=cvTex(1024,640,(x,w,h,k=0)=>{
+  x.fillStyle='#ffffff';rr(x,0,0,w,h,36);x.fill();x.direction='rtl';x.textAlign='right';
+  x.fillStyle='#2b1820';x.font='800 44px '+FONT;x.fillText('لوحتي المالية',w-40,70);
+  x.fillStyle='#8a7279';x.font='500 24px '+FONT;x.fillText('مثال توضيحي',w-40,108);
+  const kp=[['الادخار',[.15,.3,.45,.6,.72,.85][k]],['الاستثمار',[.05,.15,.3,.45,.6,.75][k]],['مصادر الدخل',[.25,.25,.5,.5,.75,1][k]]];
+  kp.forEach(([n,v],i)=>{const X=w-40-(i+1)*310+20,Y=140;x.fillStyle='#fbf4f1';rr(x,X,Y,290,150,20);x.fill();
+   x.fillStyle='#5d4650';x.font='700 28px '+FONT;x.textAlign='right';x.fillText(n,X+270,Y+48);
+   x.fillStyle='#eadde1';rr(x,X+20,Y+80,250,22,11);x.fill();x.fillStyle=i===2?'#c99545':'#59c3a8';rr(x,X+20+250*(1-v),Y+80,250*v,22,11);x.fill();
+   x.fillStyle=k>2?'#2e9a6a':'#8a7279';x.font='800 30px '+FONT;x.textAlign='left';x.fillText(k>2?'▲':'—',X+22,Y+50)});
+  // line chart
+  x.strokeStyle='#ecd9df';x.lineWidth=2;for(let i=0;i<4;i++){x.beginPath();x.moveTo(60,340+i*70);x.lineTo(w-60,340+i*70);x.stroke()}
+  const pts=[.2,.18,.25,.22,.35,.42,.5,.62,.7,.85];const n=Math.round(2+k*1.6);
+  x.strokeStyle='#d62839';x.lineWidth=7;x.lineJoin='round';x.beginPath();
+  for(let i=0;i<n;i++){const X=60+i*(w-120)/9,Y=580-pts[i]*230;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+  x.fillStyle='#d62839';for(let i=0;i<n;i++){const X=60+i*(w-120)/9,Y=580-pts[i]*230;x.beginPath();x.arc(X,Y,9,0,7);x.fill()}
+ });
+ const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.56),new THREE.MeshBasicMaterial({map:dash.t,transparent:true,toneMapped:false}));panel.position.set(-.1,.55,-.7);
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.66,.06),std(0xffffff));frame.position.set(-.1,.55,-.75);g.add(frame,panel);
+ // 3D bars
+ const bars=[];for(let i=0;i<6;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.2,1,.2),std(i===5?0xd62839:0xe0b45a,i===5?{}:{metalness:.7,roughness:.3}));b.position.set(-1.35+i*.27,0,.45);g.add(b);bars.push(b)}
+ // donut: income sources
+ const donut=new THREE.Group();donut.position.set(.95,-.85,.5);donut.rotation.x=-1.05;g.add(donut);
+ const segCols=[0xd62839,0x59c3a8,0x6fa8ff,0xe0b45a];const segs=segCols.map(c=>{const m=new THREE.Mesh(new THREE.TorusGeometry(.42,.13,16,60,Math.PI*2),std(c));donut.add(m);return m});
+ function setDonut(k){const fr=[L(1,.4,k),L(0,.25,k),L(0,.2,k),L(0,.15,k)];let a=0;segs.forEach((s,i)=>{const ang=Math.max(.001,fr[i]*Math.PI*2-.06*(fr[i]>.01));s.geometry.dispose();s.geometry=new THREE.TorusGeometry(.42,.13,12,48,ang);s.rotation.z=a;a+=fr[i]*Math.PI*2;s.visible=fr[i]>.01})}
+ let lastD=-1;
+ // risk gauge
+ const gauge=new THREE.Group();gauge.position.set(1.05,1.55,-.5);g.add(gauge);
+ [[0x59c3a8,0,1.05],[0xf2b84b,1.05,1.05],[0xd62839,2.1,1.04]].forEach(([c,s,l])=>{const m=new THREE.Mesh(new THREE.TorusGeometry(.32,.06,10,40,l),std(c));m.rotation.z=s;gauge.add(m)});
+ const needle=new THREE.Mesh(new THREE.BoxGeometry(.03,.3,.03),std(0x2b1820));needle.geometry.translate(0,.15,0);gauge.add(needle);
+ return {g,redraw(){dash.re(Math.max(0,shown))},up(p,t){const k=ss(.1,.85,p);
+  const si=Math.min(5,Math.floor(ss(.1,.85,p)*5.99));if(si!==shown){shown=si;dash.re(si)}
+  bars.forEach((b,i)=>{const h=L([.35,.3,.4,.3,.35,.3][i],.3+i*.26,k);b.scale.y=h;b.position.y=-1.35+h/2});
+  const dk=Math.round(k*20)/20;if(dk!==lastD){lastD=dk;setDonut(dk)}donut.rotation.z=t*.2;
+  needle.rotation.z=L(2.6,.6,k)-Math.PI/2;
+  g.rotation.y=Math.sin(t*.35)*.2;
+ }}})();
+if(document.fonts)document.fonts.ready.then(()=>{redraws.forEach(f=>f());Object.values(O).forEach(o=>o.redraw&&o.redraw())});
+
+Object.values(O).forEach(o=>{o.g.visible=false;scene.add(o.g)});
+const anchors=[...document.querySelectorAll('.obj')];
+const t0=performance.now();let my=0;addEventListener('pointermove',e=>{my=e.clientY/innerHeight-.5});
+function loop(now){const t=reduce?0:(now-t0)/1000;const upp=VH/innerHeight;
+ for(const a of anchors){const o=O[a.dataset.o];if(!o)continue;const r=a.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight||r.width<10){o.g.visible=false;continue}
+  o.g.visible=true;o.g.position.set((r.left+r.width/2-innerWidth/2)*upp,-(r.top+r.height/2-innerHeight/2)*upp,0);
+  o.g.scale.setScalar(Math.min(r.height,r.width*1.05)*upp/3.3);
+  o.up(prog[a.dataset.o]??0,t);o.g.rotation.x=my*.15}
+ R.render(scene,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+
+const log=document.getElementById('log'),chat=document.getElementById('chat');
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));let started=false;
+function bot(text,chips,cls){const d=document.createElement('div');d.className='m bot'+(cls?' '+cls:'');d.textContent=text;log.appendChild(d);if(chips)addChips(chips);log.scrollTop=log.scrollHeight;return d}
+function me(text){const d=document.createElement('div');d.className='m me';d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function addChips(list){const w=document.createElement('div');w.className='chips';list.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.onclick=()=>{w.remove();me(label);setTimeout(fn,350)};w.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight}
+const whyOf=id=>({shakhsiyat:'يناسبك إذا كنتِ تريدين أن تفهمي مشاعرك وطبيعتك، وتعيشي أنوثتك وذكاءك العاطفي بهدوء.',
+ tajalli:'يناسبك إذا كنتِ متعبة من أكثر من جهة في نفس الوقت (الثقة بالنفس، جرح أو خيانة، ضغط مادي أو عائلي) وتحتاجين مرافقة طويلة: 6 أشهر.',
+ yusr:'يناسبك إذا كانت علاقاتك تتكرر بنفس النمط، أو تريدين أن تعرفي ما تقبلينه قبل الارتباط.',
+ tarbiya:'يناسب الأم التي تريد بيتاً أهدأ، وتفهم ردودها مع أولادها أو مع ابنها المراهق.',
+ coaching:'يناسبك إذا كانت عندك خبرة وتريدين أن تصبحي مدربة وتقدمي محتوى بصوتك.',
+ expert:'يناسبك إذا كان عندك منتج أو فكرة وتريدين أن تفهمي البيع أونلاين من الأساس وتطبقي على مشروعك.',
+ mal:'يناسب صاحبات المشاريع أو الدخل اللواتي يردن التخطيط والاستثمار. ليس للمبتدئات دون دخل.'})[id];
+function rec(id,why,alt){const p=byId[id];const d=bot('',null,'rec');
+ const s=document.createElement('div');s.innerHTML=`<b>${esc(p.name)}</b>\n${esc(why)}\n\nفيه: ${esc(p.facts.join('، '))}\n`;d.appendChild(s);
+ const a=document.createElement('a');a.href=p.url;a.textContent='شوفي تفاصيل البرنامج';d.appendChild(a);
+ const next=[['شوفي قصتها في الموقع',()=>{chat.classList.remove('open');location.hash=p.id}],['عندي سؤال آخر',ask]];
+ if(alt)next.unshift(['قارني مع '+byId[alt].name,()=>rec(alt,whyOf(alt))]);addChips(next)}
+function start(){bot('أهلاً بكِ، أنا مرشدة أكاديمية دنيا.\nأساعدك تعرفي أي برنامج يناسب وضعك الآن. ما أكثر شيء يثقل عليكِ هذه الأيام؟',[
+ ['أشعر أنني متعبة وتائهة',lost],['علاقاتي أو الارتباط',()=>rec('yusr',whyOf('yusr'),'tajalli')],['أولادي والتربية',()=>rec('tarbiya',whyOf('tarbiya'))],
+ ['أريد أن أفهم نفسي ومشاعري',()=>rec('shakhsiyat',whyOf('shakhsiyat'),'tajalli')],['مشروعي والبيع أونلاين',biz],['المال والاستثمار',money],['سؤال آخر',ask]])}
+function lost(){bot('أفهمك. أي جملة تشبه حالك أكثر؟',[
+ ['لا أفهم نفسي ومشاعري',()=>rec('shakhsiyat',whyOf('shakhsiyat'),'tajalli')],
+ ['فقدت ثقتي بنفسي، وعندي جروح وضغط من أكثر من جهة',()=>rec('tajalli',whyOf('tajalli'),'shakhsiyat')],
+ ['تعبي كله من العلاقات',()=>rec('yusr',whyOf('yusr'))],['تعبي من البيت والأولاد',()=>rec('tarbiya',whyOf('tarbiya'))]])}
+function biz(){bot('أين أنتِ الآن؟',[['عندي فكرة أو منتج وأريد أن أبيع أونلاين',()=>rec('expert',whyOf('expert'))],['عندي خبرة وأريد أن أصبح مدربة',()=>rec('coaching',whyOf('coaching'),'expert')],['مشروعي قائم ويدخل، وأريد أن أخطط وأستثمر',()=>rec('mal',whyOf('mal'))]])}
+function money(){bot('عندك دخل ثابت أو مشروع قائم؟',[['نعم',()=>rec('mal',whyOf('mal'))],['ليس بعد',()=>bot('بصراحة، شيفرة المال مصمم لمن عندها دخل أو مشروع. إذا كنتِ تبدئين من الصفر، خبير التسويق الإلكتروني يساعدك تبني مصدر بيع أونلاين أولاً، وباقة التجلي تشتغل على علاقتك بالمال من الداخل.',[['خبير التسويق الإلكتروني',()=>rec('expert',whyOf('expert'))],['باقة التجلي',()=>rec('tajalli',whyOf('tajalli'))]])]])}
+function ask(){bot('اكتبي سؤالك في الأسفل، أو اختاري:',[['هل البرامج أونلاين؟',()=>answer('اونلاين')],['هل توجد تسجيلات؟',()=>answer('مسجل')],['كم سعر البرنامج؟',()=>answer('سعر')],['ابدئي من جديد',start]])}
+const KW={shakhsiyat:['شخصيت','شيفرة','طبيعت','مشاعر','عاطف','أنوث','انوث','نفهم روحي','افهم نفسي','حساسة','عصبية','نقارن','أقارن'],
+ tajalli:['ثقة','خيانة','خانني','جرح','صدمة','تعب','تعبانة','متعبة','كئيب','حزين','اكتئاب','ضايعة','تائهة','مشاكل','ماضي','تقبل','تجلي'],
+ yusr:['زواج','زوج','خطيب','ارتباط','علاق','شريك','حب','طلاق','وحدة','حدود'],
+ tarbiya:['ولاد','أولاد','اولاد','طفل','أطفال','ابني','بنتي','مراهق','تربية','نصرخ','أصرخ'],
+ coaching:['مدربة','كوتش','محتوى','كاميرا','إلقاء','دورات','دورتي','تدريب'],
+ expert:['بيع','صفحة','منتج','طلبيات','تسويق','زبائن','عمولة','متجر','أونلاين','سلعة'],
+ mal:['استثمار','ثروة','ادخار','دخل','مال','فلوس','دراهم']};
+function answer(q){const s=q.toLowerCase();const go=[['ساعديني أختار',start]];
+ if(/سعر|ثمن|قداش|بشحال|كم|prix|تكلفة|قيمة/.test(s))return bot('القيمة مكتوبة في صفحة كل برنامج، لأنها تختلف من برنامج لآخر. احكي لي ما الذي تبحثين عنه، وأدلّك على البرنامج المناسب أولاً.',go);
+ if(/اونلاين|أونلاين|online|عن بعد|حضوري|مقر/.test(s))return bot('نعم، كل البرامج أونلاين، وتصلين إليها من أي مكان في العالم. الأكاديمية للنساء فقط.',go);
+ if(/مسجل|تسجيلات|ما عنديش الوقت|مشغولة/.test(s))return bot('أغلب البرامج فيها جزء مسجل تشاهدينه في وقتك، ثم محاضرات مباشرة ومتابعة شخصية. تفاصيل كل برنامج في صفحته.',go);
+ if(/موعد|مواعيد|متى|وقتاش|يبدا|يبدأ|تاريخ/.test(s))return bot('البرامج تتكرر خلال السنة، ومواعيد المحاضرات المباشرة تصلك في المتابعة الشخصية بعد انضمامك.',go);
+ if(/رجل|رجال|راجل/.test(s))return bot('أكاديمية دنيا للنساء فقط.');
+ if(/متابعة|مرافقة/.test(s))return bot('نعم، كل برنامج فيه متابعة شخصية بعد المحاضرات، وباقة التجلي فيها مرافقة لمدة 6 أشهر.',go);
+ const sc=Object.entries(KW).map(([id,w])=>[id,w.reduce((n,x)=>n+(s.includes(x)?1:0),0)]).sort((a,b)=>b[1]-a[1]);
+ if(sc[0][1]>0){bot('شكراً لأنك حكيتِ لي. من كلامك، أقرب برنامج لك:');return rec(sc[0][0],whyOf(sc[0][0]),sc[1][1]>0?sc[1][0]:null)}
+ bot('لم أفهم سؤالك جيداً. اختاري الأقرب لحالك:',[['ساعديني أختار',start],['هل البرامج أونلاين؟',()=>answer('اونلاين')]])}
+document.getElementById('chatF').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chatIn');const v=i.value.trim();if(!v)return;i.value='';me(v);setTimeout(()=>answer(v),350)});
+function openChat(){chat.classList.add('open');if(!started){started=true;start()}}
+document.querySelectorAll('[data-openchat]').forEach(b=>b.addEventListener('click',()=>{if(b.id==='chatBtn'&&chat.classList.contains('open'))chat.classList.remove('open');else openChat()}));
+document.getElementById('chatX').addEventListener('click',()=>chat.classList.remove('open'));
+}
+</script>
+</body>
+</html>

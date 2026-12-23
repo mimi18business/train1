@@ -9,6 +9,7 @@
     { "pattern": "trainpro.dounia1acdemy.com", "custom_domain": true },
     { "pattern": "coaching.dounia1acdemy.com", "custom_domain": true },
     { "pattern": "sales.dounia1acdemy.com", "custom_domain": true },
-    { "pattern": "lab.dounia1acdemy.com", "custom_domain": true }
+    { "pattern": "lab.dounia1acdemy.com", "custom_domain": true },
+    { "pattern": "3d.dounia1acdemy.com/*", "zone_name": "dounia1acdemy.com" }
   ]
 }

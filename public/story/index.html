@@ -24,8 +24,8 @@ p{margin:0 0 .8em;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.2em}
 nav{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:16px;padding:12px 5vw;background:rgba(253,244,215,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav b{font-size:18px}nav b span{color:var(--red)}
-nav .links{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
-nav .links a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:10px}
+nav .links{display:flex;gap:2px;overflow-x:auto;margin-inline-start:auto;scrollbar-width:none;min-width:0}nav .links::-webkit-scrollbar{display:none}nav b{white-space:nowrap;flex:none}
+nav .links a{flex:none;color:var(--soft);text-decoration:none;font-size:13.5px;padding:8px 9px;border-radius:10px;white-space:nowrap}
 nav .links a:hover{background:var(--blush)}
 #hero{min-height:92vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:3vw;padding:4vh 5vw;max-width:1340px;margin:0 auto}
 .ringwrap{height:min(78vh,640px);perspective:1500px;display:flex;align-items:center;justify-content:center;position:relative}
@@ -135,7 +135,7 @@ footer a{color:#f6c1cf}
 </style>
 </head>
 <body>
-<nav><b>أكاديمية <span>دنيا</span></b><div class="links" id="navLinks"></div><a class="btn" href="https://www.douniaacademy.dz/" style="min-height:40px;padding:6px 16px;box-shadow:none">الموقع الرسمي</a><button class="btn ghost" type="button" data-openchat style="min-height:40px;padding:6px 16px">المرشدة</button></nav>
+<nav><b>أكاديمية <span>دنيا</span></b><div class="links" id="navLinks"></div><a class="btn" href="https://www.douniaacademy.dz/" style="min-height:40px;padding:6px 16px;box-shadow:none;white-space:nowrap;flex:none">الموقع الرسمي</a><button class="btn ghost" type="button" data-openchat style="min-height:40px;padding:6px 16px">المرشدة</button></nav>
 
 <section id="hero">
  <div>
